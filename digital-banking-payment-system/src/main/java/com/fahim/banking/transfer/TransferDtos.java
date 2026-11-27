@@ -1,0 +1,2 @@
+package com.fahim.banking.transfer; import jakarta.validation.constraints.*; import java.math.BigDecimal;
+public class TransferDtos {public record Request(@NotNull Long fromAccountId,@NotNull Long toAccountId,@NotNull @DecimalMin("0.01") BigDecimal amount){} public record Response(String reference,BigDecimal amount,String status,java.time.Instant createdAt){}}

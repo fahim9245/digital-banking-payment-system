@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:bankingtest;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+app:
+  jwt:
+    secret: VGhpc0lzQURldmVsb3BtZW50T25seVNlY3JldEtleUZvckJhbmtpbmdBcHAxMjM0NTY=
+    expiration-ms: 3600000

@@ -1,0 +1,1 @@
+package com.fahim.banking.user; public enum Role { CUSTOMER, ADMIN }

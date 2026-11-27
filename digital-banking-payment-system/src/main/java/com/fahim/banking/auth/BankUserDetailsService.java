@@ -1,0 +1,4 @@
+package com.fahim.banking.auth;
+import com.fahim.banking.user.UserRepository; import org.springframework.security.core.userdetails.*; import org.springframework.stereotype.Service;
+@Service public class BankUserDetailsService implements UserDetailsService {private final UserRepository repo; public BankUserDetailsService(UserRepository r){repo=r;}
+public UserDetails loadUserByUsername(String email){var u=repo.findByEmail(email).orElseThrow(()->new UsernameNotFoundException("User not found"));return User.withUsername(u.getEmail()).password(u.getPasswordHash()).roles(u.getRole().name()).build();}}
